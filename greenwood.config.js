@@ -1,11 +1,11 @@
 import { greenwoodPluginAdapterVercel } from '@greenwood/plugin-adapter-vercel';
-import { greenwoodPluginImportRaw } from '@greenwood/plugin-import-raw';
+import { greenwoodPluginImportText } from '@greenwood/plugin-import-text';
 
 export default {
   plugins: [
-    greenwoodPluginImportRaw(),
+    greenwoodPluginImportText(),
     greenwoodPluginAdapterVercel({
-      runtime: 'nodejs22.x'
+      runtime: 'nodejs24.x'
     })
   ]
 };

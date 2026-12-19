@@ -1,4 +1,4 @@
-import styles from './card.css?type=raw';
+import styles from './card.css?type=text';
 
 export default class Card extends HTMLElement {
 

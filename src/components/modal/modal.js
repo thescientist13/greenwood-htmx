@@ -1,4 +1,4 @@
-import styles from './modal.css?type=raw';
+import styles from './modal.css?type=text';
 
 const template = document.createElement('template');
 
