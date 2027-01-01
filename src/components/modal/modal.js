@@ -1,11 +1,8 @@
-import styles from './modal.css?type=text';
+import sheet from './modal.css' with { type: 'css' };
 
 const template = document.createElement('template');
 
 template.innerHTML = `
-  <style>
-    ${styles}
-  </style>
   <dialog>
     <h3 id="content"></h3>
     <button autofocus>Close</button>
@@ -27,6 +24,8 @@ export default class Modal extends HTMLElement {
       this.attachShadow({ mode: 'open' });
       this.shadowRoot.appendChild(template.content.cloneNode(true));
     }
+
+    this.shadowRoot.adoptedStyleSheets = [sheet];
 
     // setup event handlers for updating and closing the dialog
     window.addEventListener('update-modal', (event) => {
