@@ -1,4 +1,4 @@
-import styles from './card.css?type=text';
+import sheet from './card.css' with { type: 'css' };
 
 export default class Card extends HTMLElement {
 
@@ -19,9 +19,6 @@ export default class Card extends HTMLElement {
       const template = document.createElement('template');
 
       template.innerHTML = `
-        <style>
-          ${styles}
-        </style>
         <div>
           <h3>${title}</h3>
           <img src="${thumbnail}" alt="${title}" loading="lazy" width="100%">
@@ -31,6 +28,8 @@ export default class Card extends HTMLElement {
       this.attachShadow({ mode: 'open' });
       this.shadowRoot.appendChild(template.content.cloneNode(true));
     }
+
+    this.shadowRoot.adoptedStyleSheets = [sheet];
   }
 }
 
